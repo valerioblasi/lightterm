@@ -1,0 +1,40 @@
+{
+  "name": "lightterm",
+  "version": "0.3.0",
+  "description": "Terminale leggero per Windows 11 con Linux embedded (BusyBox), SSH e evidenziazione parole chiave",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tauri": "tauri",
+    "fetch-busybox": "powershell -ExecutionPolicy Bypass -File scripts/fetch-busybox.ps1"
+  },
+  "dependencies": {
+    "@fontsource/cascadia-code": "^5.3.1",
+    "@fontsource/dejavu-mono": "^5.3.1",
+    "@fontsource/fira-code": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inconsolata": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/noto-sans-mono": "^5.3.1",
+    "@fontsource/roboto-mono": "^5.3.1",
+    "@fontsource/source-code-pro": "^5.3.2",
+    "@fontsource/space-mono": "^5.3.1",
+    "@fontsource/ubuntu-mono": "^5.3.1",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-clipboard-manager": "^2.5.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-unicode11": "^0.9.0",
+    "@xterm/addon-web-links": "^0.12.0",
+    "@xterm/addon-webgl": "^0.19.0",
+    "@xterm/xterm": "^6.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "vite": "^8.4.1"
+  },
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Valerio Blasi"
+}

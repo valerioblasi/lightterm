@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightTerm, the lightweight terminal for Windows 11</title>
+<meta name="description" content="A free, portable terminal for Windows 11: SSH and Telnet sessions, a small Linux shell built in, colour-coded keywords and file transfers. One file, no installation.">
+<meta property="og:title" content="LightTerm, the lightweight terminal for Windows 11">
+<meta property="og:description" content="A free, portable terminal for Windows 11: SSH and Telnet sessions, a small Linux shell built in, colour-coded keywords and file transfers. One file, no installation.">
+<meta property="og:image" content="https://valerioblasi.github.io/lightterm/site-img/en/sessione.webp">
+<link rel="alternate" hreflang="en" href="https://valerioblasi.github.io/lightterm/">
+<link rel="alternate" hreflang="it" href="https://valerioblasi.github.io/lightterm/it/">
+<link rel="alternate" hreflang="fr" href="https://valerioblasi.github.io/lightterm/fr/">
+<link rel="alternate" hreflang="es" href="https://valerioblasi.github.io/lightterm/es/">
+<link rel="alternate" hreflang="de" href="https://valerioblasi.github.io/lightterm/de/">
+<link rel="alternate" hreflang="x-default" href="https://valerioblasi.github.io/lightterm/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1f22'/%3E%3Cpath d='M8 11l6 5-6 5' stroke='%2350fa7b' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 22h8' stroke='%23e8eaed' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<script>
+/* prima visita sulla pagina inglese: se il browser preferisce un'altra lingua del sito, ci si sposta lì */
+(function () {
+  try {
+    if (localStorage.getItem('lt-lang')) return;
+    var map = { it: 'it/', fr: 'fr/', es: 'es/', de: 'de/' };
+    var langs = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++) {
+      var c = String(langs[i]).slice(0, 2).toLowerCase();
+      if (c === 'en') return;
+      if (map[c]) { location.replace(map[c] + location.hash); return; }
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1e1f22"/><path d="M8 11l6 5-6 5" stroke="#50fa7b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 22h8" stroke="#e8eaed" stroke-width="3" stroke-linecap="round"/></svg>
+    LightTerm
+  </a>
+  <div class="right">
+    <nav class="sections" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#privacy">Privacy and license</a>
+      <a href="https://github.com/valerioblasi/lightterm">GitHub</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg>
+      <span class="sr">Language</span>
+      <select id="lang" aria-label="Language"><option value="en" selected>English</option><option value="it">Italiano</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option></select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>The lightweight terminal for Windows 11</h1>
+        <p class="lead">One file to run, nothing to install. SSH and Telnet sessions one number away, a small Linux shell built in, and the words that matter coloured for you.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/valerioblasi/lightterm/releases/latest/download/LightTerm.exe">Download LightTerm.exe</a>
+          <span class="note">Free and open source, for Windows 11</span>
+        </div>
+      </div>
+
+      <div class="term" role="img" aria-label="Example LightTerm session: the session menu and output with words highlighted in red, green and orange">
+        <div class="term-bar"><span>Linux</span><span class="on" style="--tab:#ff5555">prod-db</span><span>vm01</span></div>
+<pre><span class="p">~ $</span> m
+<span class="d"> #  session    destination             access</span>
+ 1  prod-db    admin@10.0.4.12:22      key
+ 2  vm01       root@192.168.1.50:22    saved password
+ 3  switch-b2  telnet 10.0.9.2:23      saved password
+<span class="d">number or name:</span> 1
+admin@prod-db:~$ systemctl status backup
+  backup.service  <span class="g">active</span> (running)
+  last check: <span class="g">OK</span>, replica <span class="o">warning</span>: lag 4s
+  disk /data: <span class="r">error</span> 0x1f, retry <span class="r">failed</span>, owner <span class="o">none</span>
+admin@prod-db:~$ <span class="cur"></span></pre>
+      </div>
+    </div>
+
+    <ul class="facts">
+      <li><b>Portable</b>: no installation, no administrator rights</li>
+      <li><b>Self-contained</b>: Linux shell included, uses the SSH and scp built into Windows</li>
+      <li><b>Free</b>: MIT license</li>
+    </ul>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="prose">Everyday tasks take a short command, a key combination or a drag and drop. No settings screens to dig through.</p>
+
+      <div class="feature">
+        <div>
+          <h3>Sessions with the m command</h3>
+          <p>The <code>m</code> command lists the saved SSH and Telnet sessions: type a number or a name to open one. Every session also becomes a command of its own, so <code>vm01</code> is enough.</p>
+          <ul><li><code>m add</code> asks only for name, host, user, colour and options.</li><li>The SSH key is copied to the server; when that is not possible, the password is saved, encrypted by Windows.</li><li><code>m keys</code> lists every shortcut.</li></ul>
+        </div>
+        <div class="shot"><img src="site-img/en/m-menu.webp" width="1400" height="379" alt="The m command menu with saved sessions, each with its own colour" loading="lazy"></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Keywords in three colours</h3>
+          <p>Output is read as it arrives, so the state of a service or the result of a check stands out without reading every line. The word lists can be changed in the settings, and copied text stays clean.</p>
+          <div class="keys">
+            <div class="kr"><code>error fail no false</code></div>
+            <div class="kg"><code>ok yes active true</code></div>
+            <div class="ko"><code>warning none null</code></div>
+          </div>
+          <p style="margin-top:16px"><kbd>Ctrl+Shift+F</kbd> searches the text, regular expressions included.</p>
+        </div>
+        <div class="shot"><img src="site-img/en/sessione.webp" width="1400" height="318" alt="A session with words highlighted in red, green and orange" loading="lazy"></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Coloured tabs</h3>
+          <p>One colour per environment, red for production for example, so the wrong window is hard to pick. Tabs are renamed with a double click and reordered by dragging.</p>
+          <ul><li>With many tabs open, a thin bar appears to scroll through them.</li><li><kbd>Alt</kbd> + arrows or mouse wheel to move between tabs.</li><li>A dot marks background tabs with new output.</li></ul>
+        </div>
+        <div>
+          <div class="shot"><img src="site-img/en/schede.webp" width="1400" height="51" alt="Tab bar with many tabs of different colours" loading="lazy"></div>
+          <div class="shot small" style="margin-top:16px;max-width:260px"><img src="site-img/en/menu-scheda.webp" width="518" height="233" alt="Right-click menu on a tab with the colour choice" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Connections that stay up</h3>
+          <p>Three small LEDs on every tab, remembered for each session:</p>
+          <ul><li><b>KA</b> keeps an idle connection alive.</li><li><b>AR</b> reconnects on its own when the line drops.</li><li><b>ML</b> shows the lines before pasting more than one, to fix them or cancel.</li></ul>
+        </div>
+        <div class="shot small" style="max-width:560px"><img src="site-img/en/incolla.webp" width="1140" height="401" alt="Confirmation window before pasting several lines, with editable text" loading="lazy"></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Files between PC and server</h3>
+          <p>Drag files or folders onto the tab to upload them; select a file name in the terminal and press <kbd>Ctrl+Shift+D</kbd> to download it. Host, user and password come from the session.</p>
+          <p>A summary with source and destination appears before anything starts; during the transfer, progress and time left.</p>
+        </div>
+        <div class="pair">
+          <div class="shot"><img src="site-img/en/conferma.webp" width="1080" height="476" alt="Upload summary with the local path and the folder on the server" loading="lazy"></div>
+          <div class="shot" style="flex:0 1 260px"><img src="site-img/en/avanzamento.webp" width="558" height="501" alt="Cards showing the progress of running transfers" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Recording, history and themes</h3>
+          <ul><li><kbd>Ctrl+Shift+L</kbd> records the session to a file named after the tab, with date and time.</li><li>The history of each tab is adjustable, up to one million lines.</li><li>More than thirty themes with instant preview (<kbd>Ctrl+Shift+K</kbd>), plus VS Code themes if installed.</li><li>Eleven monospace fonts included.</li></ul>
+        </div>
+        <div class="shot"><img src="site-img/en/temi.webp" width="1400" height="1065" alt="Mosaic of light and dark themes" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="origin">
+    <div class="wrap origin">
+      <div>
+        <h2>Why it exists</h2>
+        <span class="tag">Built entirely with AI</span>
+      </div>
+      <div class="prose">
+        <p>LightTerm started from a personal need: a terminal that does exactly what is needed every day (connecting to servers, reading logs, moving files) without the weight of features that never get used.</p>
+        <p>The rules were clear from the start: it has to be light, quick to learn and driven from the keyboard first. Almost every action has a shortcut or a short command; the mouse works, but it is never required.</p>
+        <p>LightTerm was developed entirely with AI. The author described what was needed, tested every version on real work and decided what to keep; the code, from the terminal to this website, was written by an AI assistant.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>Download and run</h2>
+      <ol class="steps">
+        <li><h3>Download</h3><p><a href="https://github.com/valerioblasi/lightterm/releases/latest/download/LightTerm.exe">LightTerm.exe</a> and copy it wherever you like, a USB stick included.</p></li>
+        <li><h3>Unblock</h3><p>On first launch Windows may show a warning because the file comes from the internet: <em>More info</em>, then <em>Run anyway</em>. Or: right click, Properties, Unblock.</p></li>
+        <li><h3>Run</h3><p>A Linux tab opens: type <code>m add</code> to save the first session.</p></li>
+      </ol>
+      <div class="box prose">
+        <p><b>Requirements</b>: Windows 11, 64-bit, which already includes everything needed (WebView2, SSH and scp).</p>
+        <p style="margin:0">Full guide: <a href="guide/LightTerm-guide-en.docx">quick guide (Word)</a> and <a href="https://github.com/valerioblasi/lightterm/blob/main/README.md">documentation on GitHub</a>. All versions: <a href="https://github.com/valerioblasi/lightterm/releases">releases page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap"><div class="prose">
+      <h2>Privacy and license</h2>
+      <p>LightTerm collects no data, sends no statistics and connects to nothing except the servers you open. Settings, sessions and encrypted passwords stay in the <code>LightTerm-data</code> folder next to the executable.</p>
+      <p>The code is free software under the <a href="https://github.com/valerioblasi/lightterm/blob/main/LICENSE">MIT license</a>. LightTerm includes BusyBox (GPLv2), xterm.js, Tauri and other open source components: licenses and links to the sources are in <a href="https://github.com/valerioblasi/lightterm/releases/latest/download/THIRD-PARTY-NOTICES.txt">THIRD-PARTY-NOTICES.txt</a>, attached to every release.</p>
+      <p>Bug reports and ideas: <a href="https://github.com/valerioblasi/lightterm/issues">GitHub Issues</a>.</p>
+    </div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LightTerm, free software under the MIT license</span>
+    <nav class="langs" aria-label="Language"><a href="" hreflang="en" lang="en" aria-current="page">English</a><a href="it/" hreflang="it" lang="it">Italiano</a><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="es/" hreflang="es" lang="es">Español</a><a href="de/" hreflang="de" lang="de">Deutsch</a></nav>
+    <span>The software is provided as is, without warranty.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var paths = {"en":"","it":"it/","fr":"fr/","es":"es/","de":"de/"};
+  var sel = document.getElementById('lang');
+  function remember(c) { try { localStorage.setItem('lt-lang', c); } catch (e) {} }
+  sel.addEventListener('change', function () {
+    remember(sel.value);
+    location.href = '' + paths[sel.value] + location.hash;
+  });
+  document.querySelectorAll('.langs a').forEach(function (a) {
+    a.addEventListener('click', function () { remember(a.getAttribute('hreflang')); });
+  });
+})();
+</script>
+</body>
+</html>

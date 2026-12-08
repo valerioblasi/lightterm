@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightTerm, el terminal ligero para Windows 11</title>
+<meta name="description" content="Un terminal gratuito y portátil para Windows 11: sesiones SSH y Telnet, un pequeño shell Linux integrado, palabras clave en color y transferencia de archivos. Un solo archivo, sin instalación.">
+<meta property="og:title" content="LightTerm, el terminal ligero para Windows 11">
+<meta property="og:description" content="Un terminal gratuito y portátil para Windows 11: sesiones SSH y Telnet, un pequeño shell Linux integrado, palabras clave en color y transferencia de archivos. Un solo archivo, sin instalación.">
+<meta property="og:image" content="https://valerioblasi.github.io/lightterm/site-img/en/sessione.webp">
+<link rel="alternate" hreflang="en" href="https://valerioblasi.github.io/lightterm/">
+<link rel="alternate" hreflang="it" href="https://valerioblasi.github.io/lightterm/it/">
+<link rel="alternate" hreflang="fr" href="https://valerioblasi.github.io/lightterm/fr/">
+<link rel="alternate" hreflang="es" href="https://valerioblasi.github.io/lightterm/es/">
+<link rel="alternate" hreflang="de" href="https://valerioblasi.github.io/lightterm/de/">
+<link rel="alternate" hreflang="x-default" href="https://valerioblasi.github.io/lightterm/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1f22'/%3E%3Cpath d='M8 11l6 5-6 5' stroke='%2350fa7b' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 22h8' stroke='%23e8eaed' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css">
+
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="../es/">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1e1f22"/><path d="M8 11l6 5-6 5" stroke="#50fa7b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 22h8" stroke="#e8eaed" stroke-width="3" stroke-linecap="round"/></svg>
+    LightTerm
+  </a>
+  <div class="right">
+    <nav class="sections" aria-label="Secciones">
+      <a href="#features">Funciones</a>
+      <a href="#download">Descargar</a>
+      <a href="#privacy">Privacidad y licencia</a>
+      <a href="https://github.com/valerioblasi/lightterm">GitHub</a>
+    </nav>
+    <label class="lang">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg>
+      <span class="sr">Idioma</span>
+      <select id="lang" aria-label="Idioma"><option value="en">English</option><option value="it">Italiano</option><option value="fr">Français</option><option value="es" selected>Español</option><option value="de">Deutsch</option></select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>El terminal ligero para Windows 11</h1>
+        <p class="lead">Un solo archivo para ejecutar, nada que instalar. Las sesiones SSH y Telnet a un número de distancia, un pequeño shell Linux integrado y las palabras importantes coloreadas solas.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/valerioblasi/lightterm/releases/latest/download/LightTerm.exe">Descargar LightTerm.exe</a>
+          <span class="note">Gratuito y de código abierto, para Windows 11</span>
+        </div>
+      </div>
+
+      <div class="term" role="img" aria-label="Ejemplo de sesión en LightTerm: el menú de sesiones y una salida con palabras en rojo, verde y naranja">
+        <div class="term-bar"><span>Linux</span><span class="on" style="--tab:#ff5555">prod-db</span><span>vm01</span></div>
+<pre><span class="p">~ $</span> m
+<span class="d"> #  sesión     destino                 acceso</span>
+ 1  prod-db    admin@10.0.4.12:22      clave
+ 2  vm01       root@192.168.1.50:22    contraseña guardada
+ 3  switch-b2  telnet 10.0.9.2:23      contraseña guardada
+<span class="d">número o nombre:</span> 1
+admin@prod-db:~$ systemctl status backup
+  backup.service  <span class="g">active</span> (running)
+  last check: <span class="g">OK</span>, replica <span class="o">warning</span>: lag 4s
+  disk /data: <span class="r">error</span> 0x1f, retry <span class="r">failed</span>, owner <span class="o">none</span>
+admin@prod-db:~$ <span class="cur"></span></pre>
+      </div>
+    </div>
+
+    <ul class="facts">
+      <li><b>Portátil</b>: sin instalación ni permisos de administrador</li>
+      <li><b>Autónomo</b>: shell Linux incluido, SSH y scp de Windows</li>
+      <li><b>Gratuito</b>: licencia MIT</li>
+    </ul>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Qué hace</h2>
+      <p class="prose">Las tareas de cada día se resuelven con un comando corto, una combinación de teclas o arrastrando. Sin pantallas de configuración que recorrer.</p>
+
+      <div class="feature">
+        <div>
+          <h3>Sesiones con el comando m</h3>
+          <p>El comando <code>m</code> muestra las sesiones SSH y Telnet guardadas: basta con escribir el número o el nombre para abrir una. Cada sesión se convierte también en un comando, así que <code>vm01</code> es suficiente.</p>
+          <ul><li><code>m add</code> solo pide nombre, host, usuario, color y opciones.</li><li>La clave SSH se copia al servidor; si no es posible, la contraseña se guarda cifrada por Windows.</li><li><code>m keys</code> muestra todos los atajos.</li></ul>
+        </div>
+        <div class="shot"><img src="../site-img/es/m-menu.webp" width="1400" height="379" alt="El menú del comando m con las sesiones guardadas, cada una con su color" loading="lazy"></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Palabras clave en tres colores</h3>
+          <p>La salida se lee mientras llega: el estado de un servicio o el resultado de una comprobación se ve sin leerlo todo. Las listas se cambian en los ajustes y el texto copiado queda limpio.</p>
+          <div class="keys">
+            <div class="kr"><code>error fail no false</code></div>
+            <div class="kg"><code>ok yes active true</code></div>
+            <div class="ko"><code>warning none null</code></div>
+          </div>
+          <p style="margin-top:16px"><kbd>Ctrl+Mayús+F</kbd> busca en el texto, también con expresiones regulares.</p>
+        </div>
+        <div class="shot"><img src="../site-img/es/sessione.webp" width="1400" height="318" alt="Una sesión con palabras resaltadas en rojo, verde y naranja" loading="lazy"></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Pestañas de colores</h3>
+          <p>Un color por entorno, por ejemplo rojo para producción, para no equivocarse de ventana. Las pestañas se renombran con doble clic y se reordenan arrastrándolas.</p>
+          <ul><li>Con muchas pestañas aparece una barra fina para desplazarlas.</li><li><kbd>Alt</kbd> + flechas o rueda del ratón para pasar de una a otra.</li><li>Un punto marca las pestañas en segundo plano con texto nuevo.</li></ul>
+        </div>
+        <div>
+          <div class="shot"><img src="../site-img/es/schede.webp" width="1400" height="51" alt="Barra con muchas pestañas de distintos colores" loading="lazy"></div>
+          <div class="shot small" style="margin-top:16px;max-width:260px"><img src="../site-img/es/menu-scheda.webp" width="518" height="233" alt="Menú del clic derecho en una pestaña con la elección del color" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Conexiones que no se caen</h3>
+          <p>Tres pequeños LED en cada pestaña, que se recuerdan para cada sesión:</p>
+          <ul><li><b>KA</b> mantiene viva una conexión inactiva.</li><li><b>AR</b> vuelve a conectar solo si la línea se cae.</li><li><b>ML</b> muestra las líneas antes de pegar más de una, para corregirlas o cancelar.</li></ul>
+        </div>
+        <div class="shot small" style="max-width:560px"><img src="../site-img/es/incolla.webp" width="1140" height="401" alt="Ventana de confirmación antes de pegar varias líneas, con el texto editable" loading="lazy"></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Archivos entre PC y servidor</h3>
+          <p>Arrastrar archivos o carpetas a la pestaña los sube; seleccionar un nombre en el terminal y pulsar <kbd>Ctrl+Mayús+D</kbd> lo descarga. Host, usuario y contraseña salen de la sesión.</p>
+          <p>Antes de empezar aparece un resumen con origen y destino; durante la transferencia, el progreso y el tiempo restante.</p>
+        </div>
+        <div class="pair">
+          <div class="shot"><img src="../site-img/es/conferma.webp" width="1080" height="476" alt="Resumen de una subida con la ruta local y la carpeta en el servidor" loading="lazy"></div>
+          <div class="shot" style="flex:0 1 260px"><img src="../site-img/es/avanzamento.webp" width="558" height="501" alt="Tarjetas con el progreso de las transferencias en curso" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Grabación, historial y temas</h3>
+          <ul><li><kbd>Ctrl+Mayús+L</kbd> graba la sesión en un archivo con el nombre de la pestaña, la fecha y la hora.</li><li>El historial de cada pestaña es ajustable, hasta un millón de líneas.</li><li>Más de treinta temas con vista previa inmediata (<kbd>Ctrl+Mayús+K</kbd>), más los de VS Code si está instalado.</li><li>Once fuentes monoespaciadas incluidas.</li></ul>
+        </div>
+        <div class="shot"><img src="../site-img/es/temi.webp" width="1400" height="1065" alt="Mosaico de temas claros y oscuros" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="origin">
+    <div class="wrap origin">
+      <div>
+        <h2>Por qué existe</h2>
+        <span class="tag">Desarrollado íntegramente con IA</span>
+      </div>
+      <div class="prose">
+        <p>LightTerm nace de una necesidad personal: un terminal que hiciera exactamente lo que hace falta cada día (conectarse a servidores, leer registros, mover archivos) sin el peso de funciones que nunca se usan.</p>
+        <p>Las reglas estaban claras desde el principio: ligero, fácil de aprender y pensado ante todo para el teclado. Casi cada acción tiene un atajo o un comando corto; el ratón funciona, pero nunca es imprescindible.</p>
+        <p>LightTerm se ha desarrollado íntegramente con IA. El autor describió lo que necesitaba, probó cada versión en el trabajo real y decidió qué conservar; el código, del terminal a este sitio, lo escribió un asistente de IA.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>Descargar y ejecutar</h2>
+      <ol class="steps">
+        <li><h3>Descargar</h3><p><a href="https://github.com/valerioblasi/lightterm/releases/latest/download/LightTerm.exe">LightTerm.exe</a> y copiarlo donde se prefiera, también en un USB.</p></li>
+        <li><h3>Desbloquear</h3><p>En el primer arranque Windows puede mostrar un aviso porque el archivo viene de internet: <em>Más información</em> y luego <em>Ejecutar de todas formas</em>. O bien: clic derecho, Propiedades, Desbloquear.</p></li>
+        <li><h3>Ejecutar</h3><p>Se abre una pestaña Linux: escribir <code>m add</code> para guardar la primera sesión.</p></li>
+      </ol>
+      <div class="box prose">
+        <p><b>Requisitos</b>: Windows 11 de 64 bits, que ya incluye todo lo necesario (WebView2, SSH y scp).</p>
+        <p style="margin:0">Guía completa: <a href="../guide/LightTerm-guide-es.docx">guía rápida (Word)</a> y <a href="https://github.com/valerioblasi/lightterm/blob/main/README.es.md">documentación en GitHub</a>. Todas las versiones: <a href="https://github.com/valerioblasi/lightterm/releases">página de versiones</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap"><div class="prose">
+      <h2>Privacidad y licencia</h2>
+      <p>LightTerm no recoge datos, no envía estadísticas y solo se conecta a los servidores que abres. Ajustes, sesiones y contraseñas cifradas se quedan en la carpeta <code>LightTerm-data</code>, junto al ejecutable.</p>
+      <p>El código es libre, con <a href="https://github.com/valerioblasi/lightterm/blob/main/LICENSE">licencia MIT</a>. LightTerm incluye BusyBox (GPLv2), xterm.js, Tauri y otros componentes de código abierto: las licencias y los enlaces a las fuentes están en <a href="https://github.com/valerioblasi/lightterm/releases/latest/download/THIRD-PARTY-NOTICES.txt">THIRD-PARTY-NOTICES.txt</a>, adjunto a cada versión.</p>
+      <p>Avisos de errores y propuestas: <a href="https://github.com/valerioblasi/lightterm/issues">Issues en GitHub</a>.</p>
+    </div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LightTerm, software libre con licencia MIT</span>
+    <nav class="langs" aria-label="Idioma"><a href="../" hreflang="en" lang="en">English</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es" aria-current="page">Español</a><a href="../de/" hreflang="de" lang="de">Deutsch</a></nav>
+    <span>El software se ofrece tal cual, sin garantías.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var paths = {"en":"","it":"it/","fr":"fr/","es":"es/","de":"de/"};
+  var sel = document.getElementById('lang');
+  function remember(c) { try { localStorage.setItem('lt-lang', c); } catch (e) {} }
+  sel.addEventListener('change', function () {
+    remember(sel.value);
+    location.href = '../' + paths[sel.value] + location.hash;
+  });
+  document.querySelectorAll('.langs a').forEach(function (a) {
+    a.addEventListener('click', function () { remember(a.getAttribute('hreflang')); });
+  });
+})();
+</script>
+</body>
+</html>

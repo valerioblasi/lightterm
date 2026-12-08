@@ -1,0 +1,112 @@
+name: Build Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # BusyBox per Windows compilato dal sorgente ufficiale (github.com/rmyorston/busybox-w32)
+  busybox:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Strumenti di compilazione per Windows (MinGW)
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 make
+
+      - name: Sorgente busybox-w32
+        run: git clone --depth 1 https://github.com/rmyorston/busybox-w32.git bb
+
+      - name: Compila busybox.exe (64 bit, Unicode/UTF-8)
+        working-directory: bb
+        run: |
+          make mingw64u_defconfig
+          make -j"$(nproc)" CROSS_COMPILE=x86_64-w64-mingw32-
+          ls -l busybox.exe
+          head -c 2 busybox.exe | grep -q MZ
+
+      - name: Licenza e revisione del sorgente (GPLv2)
+        run: |
+          mkdir bbinfo
+          git -C bb rev-parse HEAD > bbinfo/busybox-commit.txt
+          cp bb/LICENSE bbinfo/busybox-LICENSE.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: busybox
+          path: bb/busybox.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: busybox-info
+          path: bbinfo/
+
+  windows:
+    needs: busybox
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: BusyBox (Linux embedded) dal job precedente
+        uses: actions/download-artifact@v4
+        with:
+          name: busybox
+          path: src-tauri/resources
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: busybox-info
+          path: bbinfo
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about
+
+      - run: npm ci
+
+      - name: Build (portable, nessun installer)
+        run: npx tauri build --no-bundle
+
+      - name: Prepara LightTerm.exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item src-tauri/target/release/lightterm.exe out/LightTerm.exe
+          Copy-Item LICENSE out/LICENSE.txt
+          Get-Item out/LightTerm.exe | Select-Object Name, Length
+
+      - name: Licenze di terze parti
+        shell: pwsh
+        run: |
+          cargo about generate -m src-tauri/Cargo.toml src-tauri/about.hbs -o rust-licenses.txt
+          $commit = (Get-Content bbinfo/busybox-commit.txt -Raw).Trim()
+          node scripts/third-party.mjs --rust rust-licenses.txt --busybox-license bbinfo/busybox-LICENSE.txt --busybox-commit $commit --out out/THIRD-PARTY-NOTICES.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LightTerm-portable
+          path: out/
+
+      - name: Release (solo sui tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/LightTerm.exe
+            out/LICENSE.txt
+            out/THIRD-PARTY-NOTICES.txt
