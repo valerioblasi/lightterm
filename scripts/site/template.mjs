@@ -28,6 +28,21 @@ ${alternates}
 <link rel="alternate" hreflang="x-default" href="https://valerioblasi.github.io/lightterm/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e1f22'/%3E%3Cpath d='M8 11l6 5-6 5' stroke='%2350fa7b' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 22h8' stroke='%23e8eaed' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="${root}site.css">
+<link rel="canonical" href="https://valerioblasi.github.io/lightterm/${L === 'en' ? '' : L + '/'}">
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'LightTerm',
+  description: t.metaDesc,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Windows 11',
+  inLanguage: L,
+  url: `https://valerioblasi.github.io/lightterm/${L === 'en' ? '' : L + '/'}`,
+  downloadUrl: `${DL}/LightTerm.exe`,
+  license: 'https://opensource.org/licenses/MIT',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  author: { '@type': 'Person', name: 'Valerio Blasi' },
+})}</script>
 ${L === 'en' && root === '' ? `<script>
 /* prima visita sulla pagina inglese: se il browser preferisce un'altra lingua del sito, ci si sposta lì */
 (function () {

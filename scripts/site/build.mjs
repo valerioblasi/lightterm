@@ -16,3 +16,15 @@ for (const l of LANGS) {
   fs.writeFileSync(path.join(dir, 'index.html'), page(t, l.code, l.path ? '../' : ''));
   console.log('scritto', path.relative(docs, path.join(dir, 'index.html')));
 }
+
+// mappa del sito per Google e Bing, con le versioni nelle altre lingue (hreflang)
+const BASE = 'https://valerioblasi.github.io/lightterm/';
+const today = new Date().toISOString().slice(0, 10);
+const alts = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${BASE}${l.path}"/>`).join('\n')
+  + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE}"/>`;
+fs.writeFileSync(path.join(docs, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${LANGS.map((l) => `  <url>\n    <loc>${BASE}${l.path}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n  </url>`).join('\n')}
+</urlset>
+`);
+console.log('scritto sitemap.xml');
