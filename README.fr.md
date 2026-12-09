@@ -39,7 +39,7 @@ Dans l'onglet **Linux (BusyBox)** :
 | `m pass <nom>` | Change ou supprime le mot de passe enregistré |
 | `m key <nom>` | Recopie la clé publique sur le serveur |
 | `m color <nom>` | Couleur de l'onglet de la session |
-| `m opts <nom>` | Keepalive et reconnexion automatique par défaut |
+| `m opts <nom>` | Keepalive, reconnexion automatique et compatibilité avec les équipements anciens |
 | `m get` / `m put` | Télécharger / envoyer des fichiers (voir *Transfert de fichiers*) |
 | `m keys` | Tous les raccourcis (aussi `?` dans le menu) |
 
@@ -65,6 +65,21 @@ et LightTerm le saisit quand ssh le demande.
 
 Le client Telnet de Windows est désactivé par défaut. Pour l'activer (PowerShell en administrateur) :
 `dism /online /Enable-Feature /FeatureName:TelnetClient`
+
+## Équipements anciens
+
+Les commutateurs, routeurs, appliances et serveurs d'il y a quelques années n'acceptent souvent que des
+algorithmes que le SSH moderne désactive. LightTerm les gère **session par session**, jamais globalement :
+
+- Si une connexion est refusée à cause d'algorithmes anciens, `m` fait un court test, affiche ce que
+  propose le serveur (par exemple `diffie-hellman-group1-sha1`, `ssh-rsa`, `aes128-cbc`) et demande s'il
+  faut réactiver **seulement ceux-là** pour cette session ; les connexions suivantes marchent aussitôt
+- Si le serveur demande ce qu'OpenSSH de Windows n'a plus (**SSH-1**, clés **DSA**, très anciens
+  chiffrements), `m` propose le **client legacy** : `plink`/`pscp` de PuTTY (licence MIT), inclus dans LightTerm
+- Une étiquette orange **OLD** sur l'onglet, et `OLD` dans `m ls`, signalent les sessions au chiffrement
+  faible ; `m opts <nom>` active ou retire la compatibilité. Les transferts de fichiers l'utilisent aussi
+
+À utiliser seulement sur des réseaux de confiance : selon les normes actuelles, ces algorithmes sont faibles.
 
 ## Onglets
 
@@ -181,6 +196,7 @@ git clone https://github.com/valerioblasi/lightterm.git
 cd lightterm
 npm install
 npm run fetch-busybox         # le petit Linux, dans src-tauri/resources
+npm run fetch-putty           # facultatif : plink/pscp pour les équipements anciens
 npx tauri dev                 # développement
 npx tauri build --no-bundle   # src-tauri/target/release/lightterm.exe (portable)
 ```
@@ -194,7 +210,7 @@ Traductions : `src/lang/<code>.js` pour l'interface, `src-tauri/resources/lang/m
 
 LightTerm est distribué sous [licence MIT](LICENSE).
 
-L'exe inclut busybox-w32 (GPLv2), compilé sans modification depuis la
+L'exe inclut plink/pscp de PuTTY (MIT) et busybox-w32 (GPLv2), compilé sans modification depuis la
 [source officielle](https://github.com/rmyorston/busybox-w32) : la révision utilisée et le texte de la
 licence se trouvent dans `THIRD-PARTY-NOTICES.txt`, joint à chaque version avec les licences des
 bibliothèques JavaScript, des polices (OFL et UFL) et des bibliothèques Rust incluses.

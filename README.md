@@ -39,7 +39,7 @@ In the **Linux (BusyBox)** tab:
 | `m pass <name>` | Changes or removes the saved password |
 | `m key <name>` | Copies the public key to the server again |
 | `m color <name>` | Tab colour of the session |
-| `m opts <name>` | Default keepalive and automatic reconnection |
+| `m opts <name>` | Keepalive, automatic reconnection and compatibility with old devices |
 | `m get` / `m put` | Download / upload files (see *File transfer*) |
 | `m keys` | Every shortcut (also `?` in the menu) |
 
@@ -65,6 +65,21 @@ when ssh asks for it.
 
 The Windows Telnet client is off by default. To turn it on (PowerShell as administrator):
 `dism /online /Enable-Feature /FeatureName:TelnetClient`
+
+## Old devices
+
+Switches, routers, appliances and servers from years ago often accept only algorithms that modern
+SSH turns off. LightTerm handles them **per session**, never globally:
+
+- If a connection is refused because of old algorithms, `m` makes a short test, shows what the server
+  offers (for example `diffie-hellman-group1-sha1`, `ssh-rsa`, `aes128-cbc`) and asks whether to turn
+  on **only those** for that session; the next connections work at once
+- If the server needs what Windows OpenSSH no longer has (**SSH-1**, **DSA** keys, very old ciphers),
+  `m` offers the **legacy client**: PuTTY `plink`/`pscp` (MIT license), included in LightTerm
+- An orange **OLD** badge on the tab, and `OLD` in `m ls`, show which sessions use weak encryption;
+  `m opts <name>` turns compatibility on or off. File transfers use the same settings
+
+Use it only on trusted networks: these algorithms are weak by today's standards.
 
 ## Tabs
 
@@ -181,6 +196,7 @@ git clone https://github.com/valerioblasi/lightterm.git
 cd lightterm
 npm install
 npm run fetch-busybox         # the small Linux, into src-tauri/resources
+npm run fetch-putty           # optional: plink/pscp for old devices
 npx tauri dev                 # development
 npx tauri build --no-bundle   # src-tauri/target/release/lightterm.exe (portable)
 ```
@@ -202,7 +218,7 @@ Translations: `src/lang/<code>.js` for the interface, `src-tauri/resources/lang/
 
 LightTerm is released under the [MIT license](LICENSE).
 
-The exe includes busybox-w32 (GPLv2), built unmodified from the
+The exe includes PuTTY plink/pscp (MIT) and busybox-w32 (GPLv2), built unmodified from the
 [official source](https://github.com/rmyorston/busybox-w32): the revision used and the license text are in
 `THIRD-PARTY-NOTICES.txt`, attached to every release together with the licenses of the JavaScript
 libraries, fonts (OFL and UFL) and Rust crates included.

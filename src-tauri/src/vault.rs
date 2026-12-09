@@ -104,6 +104,8 @@ pub struct SavedSession {
     pub user: String,
     pub auth: String,
     pub color: String,
+    /// compatibilità con apparati vecchi (campo 10): vuoto, "Opz=+alg;…" per OpenSSH, "plink"/"plink1"
+    pub legacy: String,
     pub has_password: bool,
 }
 
@@ -130,6 +132,7 @@ pub fn sessions_list() -> Vec<SavedSession> {
                 user: f[4].into(),
                 auth: f[5].into(),
                 color: f.get(6).copied().unwrap_or("").into(),
+                legacy: f.get(9).copied().unwrap_or("").into(),
                 has_password: exists(f[0]),
             })
         })

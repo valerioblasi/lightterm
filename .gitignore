@@ -5,3 +5,5 @@ src-tauri/target/
 src-tauri/gen/
 src-tauri/resources/busybox.exe
 *.log
+src-tauri/resources/plink.exe
+src-tauri/resources/pscp.exe

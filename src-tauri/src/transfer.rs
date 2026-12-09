@@ -147,6 +147,9 @@ fn strip_ansi(s: &str) -> String {
 
 /// "nome   37%  1024KB   1.2MB/s   00:03 ETA" -> (37, "1.2MB/s", "00:03", "nome")
 fn parse_progress(line: &str) -> Option<(u8, String, String, String)> {
+    if line.contains('|') {
+        return parse_pscp_progress(line);
+    }
     let parts: Vec<&str> = line.split_whitespace().collect();
     let i = parts.iter().position(|p| p.ends_with('%') && p[..p.len() - 1].parse::<u8>().is_ok())?;
     let pct: u8 = parts[i][..parts[i].len() - 1].parse().ok()?;
@@ -154,6 +157,41 @@ fn parse_progress(line: &str) -> Option<(u8, String, String, String)> {
     let eta = parts.get(parts.len().saturating_sub(2)).filter(|_| line.contains("ETA")).map(|s| s.to_string()).unwrap_or_default();
     let file = parts[..i].join(" ");
     Some((pct.min(100), speed, eta, file))
+}
+
+/// Opzioni `-o` della modalità compatibilità ("KexAlgorithms=+a,b;Ciphers=+c"): solo nomi
+/// di opzioni noti e valori fatti di caratteri da nome di algoritmo.
+fn legacy_options(legacy: &str) -> Vec<String> {
+    const KEYS: [&str; 5] = ["KexAlgorithms", "HostKeyAlgorithms", "PubkeyAcceptedAlgorithms", "Ciphers", "MACs"];
+    legacy
+        .split(';')
+        .filter_map(|o| {
+            let (k, v) = o.split_once('=')?;
+            let ok = KEYS.contains(&k)
+                && v.starts_with('+')
+                && v.len() > 1
+                && v[1..].chars().all(|c| c.is_ascii_alphanumeric() || "@.,_-".contains(c));
+            ok.then(|| format!("{k}={v}"))
+        })
+        .collect()
+}
+
+/// pscp: "nome | 1234 kB | 617.0 kB/s | ETA: 00:00:02 |  45%"
+fn parse_pscp_progress(line: &str) -> Option<(u8, String, String, String)> {
+    let f: Vec<&str> = line.split('|').map(str::trim).collect();
+    if f.len() < 5 || !f[3].starts_with("ETA") {
+        return None;
+    }
+    let pct: u8 = f[4].trim_end_matches('%').trim().parse().ok()?;
+    let eta = f[3].trim_start_matches("ETA:").trim().to_string();
+    Some((pct.min(100), f[2].to_string(), eta, f[0].to_string()))
+}
+
+/// Domande di pscp a cui rispondere da soli: chiave del server nuova (come accept-new di scp)
+/// e cifrario debole (la sessione è stata messa in compatibilità apposta). Una chiave
+/// *cambiata* ("Update cached key?") non riceve risposta: il trasferimento si ferma.
+fn pscp_answer(line: &str) -> bool {
+    line.contains("Store key in cache?") || line.contains("Continue with connection? (y/n)")
 }
 
 fn is_password_prompt(line: &str) -> bool {
@@ -178,9 +216,23 @@ pub fn transfer_start(
     }
     let target = format!("{}{}:{}", if s.user.is_empty() { String::new() } else { format!("{}@", s.user) }, s.host, remote);
 
-    let mut cmd = CommandBuilder::new(if cfg!(windows) { "scp.exe" } else { "scp" });
-    cmd.args(["-P", if s.port.is_empty() { "22" } else { &s.port }]);
-    cmd.args(["-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=15"]);
+    // apparati vecchi: pscp di PuTTY (SSH-1, DSA…) oppure scp con gli algoritmi vecchi riattivati
+    let legacy_client = s.legacy == "plink" || s.legacy == "plink1";
+    let mut cmd = if legacy_client {
+        let (_, pscp) = crate::portable::putty().ok_or("pscp.exe is not included in this build")?;
+        let mut c = CommandBuilder::new(pscp);
+        c.args(["-scp", if s.legacy == "plink1" { "-1" } else { "-2" }]);
+        c.args(["-P", if s.port.is_empty() { "22" } else { &s.port }]);
+        c
+    } else {
+        let mut c = CommandBuilder::new(if cfg!(windows) { "scp.exe" } else { "scp" });
+        c.args(["-P", if s.port.is_empty() { "22" } else { &s.port }]);
+        c.args(["-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=15"]);
+        for opt in legacy_options(&s.legacy) {
+            c.args(["-o", &opt]);
+        }
+        c
+    };
     match direction.as_str() {
         "get" => {
             cmd.arg("-r"); // funziona sia per i file sia per le cartelle
@@ -219,6 +271,7 @@ pub fn transfer_start(
     std::thread::spawn(move || {
         let mut buf = [0u8; 8192];
         let mut pw_sent = false;
+        let mut last_question = String::new();
         let mut last_pct: i16 = -1;
         let mut last_file = String::new();
         let mut carry = String::new();
@@ -248,6 +301,11 @@ pub fn transfer_start(
             }
             let tail = tail_line(&all);
             drop(all);
+            if legacy_client && pscp_answer(&tail) && tail != last_question {
+                last_question = tail.clone(); // una risposta per domanda
+                let _ = writer.write_all(b"y\r");
+                let _ = writer.flush();
+            }
             if !pw_sent && is_password_prompt(&tail) {
                 pw_sent = true; // una sola volta: niente blocchi dell'account
                 match crate::vault::get(&name) {

@@ -430,7 +430,13 @@ body.recording #rec-btn { color: #f14c4c; opacity: 1; }
   border: 1px solid var(--border); border-radius: 10px;
   transition: top 0.15s ease;
 }
-#session-leds[hidden], #session-leds button[hidden] { display: none; }
+#session-leds[hidden], #session-leds button[hidden], #session-leds .old-badge[hidden] { display: none; }
+/* compatibilità con apparati vecchi: cifratura debole in questa connessione */
+#session-leds .old-badge {
+  align-self: center; font: 700 9px/1 system-ui, sans-serif; letter-spacing: 0.04em;
+  color: #1b1206; background: #ff9f1c; border-radius: 3px; padding: 3px 4px; cursor: default;
+  box-shadow: 0 0 6px rgba(255, 159, 28, 0.55);
+}
 #session-leds button {
   --led: #22e8ff;
   display: flex; align-items: center; gap: 4px; padding: 2px 6px 2px 4px; border-radius: 8px;

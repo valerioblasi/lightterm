@@ -111,6 +111,7 @@ fn build_command(profile: &Profile, lang: &str) -> Result<CommandBuilder, String
                 c.env("ENV", crate::portable::unix(&rc));
             }
             let _ = crate::portable::m_script();
+            let _ = crate::portable::putty(); // client legacy usato da `m` per gli apparati vecchi
             let data = crate::portable::data_dir();
             c.env("HOME", crate::portable::unix(&home));
             c.env("LT_DATA", crate::portable::unix(data));

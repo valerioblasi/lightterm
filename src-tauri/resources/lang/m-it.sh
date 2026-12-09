@@ -72,7 +72,7 @@ L_HELP="m - sessioni SSH/Telnet di LightTerm
   m pass <nome>         cambia o salva la password
   m key <nome>          copia la chiave pubblica sul server (come ssh-copy-id)
   m color <nome>        colore della scheda della sessione
-  m opts <nome>         keepalive e riconnessione automatica predefiniti
+  m opts <nome>         keepalive, riconnessione automatica, compatibilità con apparati vecchi
   m keys                tutte le scorciatoie da tastiera e mouse
   m get <nome> <file remoto> [cartella]          scarica (predefinita: Download)
   m put <nome> <file locale> [cartella remota]   carica (predefinita: home)"
@@ -123,3 +123,16 @@ show_keys() {
   k "<nome sessione>" "apre la sessione (alias)"
   printf '\n'
 }
+
+# compatibilità con apparati vecchi
+L_OLD_FOUND="Il server accetta solo algoritmi vecchi: %s"
+L_ASK_COMPAT="Attivare la compatibilità per questa sessione e riprovare? (cifratura debole)"
+L_COMPAT_SAVED="Compatibilità salvata per %s: usala solo su reti fidate"
+L_OLD_PLINK="Il server richiede algoritmi che l'SSH di Windows non ha più: %s"
+L_SSH1="Il server parla solo il vecchio protocollo SSH-1"
+L_ASK_PLINK="Usare il client legacy (PuTTY plink) per questa sessione?"
+L_NO_PLINK="Il client legacy (plink.exe) non è incluso in questa build di LightTerm"
+L_KEY_PLINK="La copia della chiave non è disponibile con il client legacy: si usa la password salvata"
+L_ASK_LEGACY_ON="Usare il client legacy (PuTTY plink: SSH-1, chiavi DSA, cifrari vecchi) per questa sessione?"
+L_ASK_LEGACY_OFF="La compatibilità con apparati vecchi è attiva (%s): disattivarla?"
+L_COMPAT_OFF="Compatibilità disattivata per %s"

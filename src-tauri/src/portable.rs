@@ -13,6 +13,15 @@ use std::sync::OnceLock;
 const BUSYBOX: &[u8] = include_bytes!("../resources/busybox.exe");
 #[cfg(not(has_busybox))]
 const BUSYBOX: &[u8] = &[];
+/// Client legacy per apparati vecchi (SSH-1, chiavi DSA, cifrari tolti da OpenSSH): PuTTY, licenza MIT.
+#[cfg(has_putty)]
+const PLINK: &[u8] = include_bytes!("../resources/plink.exe");
+#[cfg(has_putty)]
+const PSCP: &[u8] = include_bytes!("../resources/pscp.exe");
+#[cfg(not(has_putty))]
+const PLINK: &[u8] = &[];
+#[cfg(not(has_putty))]
+const PSCP: &[u8] = &[];
 
 const PROFILE: &str = include_str!("../resources/lightterm-profile.sh");
 const M_SCRIPT: &str = include_str!("../resources/m.sh");
@@ -73,6 +82,16 @@ pub fn busybox() -> Option<PathBuf> {
     }
     let p = data_dir().join("bin").join("busybox.exe");
     extract(&p, BUSYBOX).then_some(p)
+}
+
+/// plink.exe e pscp.exe estratti in bin/ (se inclusi nella build): `m` usa plink, i trasferimenti pscp.
+pub fn putty() -> Option<(PathBuf, PathBuf)> {
+    if PLINK.is_empty() || PSCP.is_empty() {
+        return None;
+    }
+    let bin = data_dir().join("bin");
+    let (plink, pscp) = (bin.join("plink.exe"), bin.join("pscp.exe"));
+    (extract(&plink, PLINK) && extract(&pscp, PSCP)).then_some((plink, pscp))
 }
 
 pub fn shell_profile() -> Option<PathBuf> {

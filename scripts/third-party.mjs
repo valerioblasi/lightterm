@@ -34,6 +34,16 @@ if (args['busybox-license'] && fs.existsSync(args['busybox-license'])) {
   out.push(fs.readFileSync(args['busybox-license'], 'utf8').trimEnd(), '');
 }
 
+// ---- PuTTY plink/pscp (MIT): client legacy per gli apparati vecchi, inclusi in LightTerm.exe
+if (args['putty-license'] && fs.existsSync(args['putty-license'])) {
+  const v = args['putty-version'] || '';
+  out.push(line, `PuTTY ${v} (plink.exe, pscp.exe) — MIT License`, line, '',
+    'LightTerm.exe contiene plink.exe e pscp.exe di PuTTY, scaricati senza modifiche dal sito ufficiale',
+    `  https://the.earth.li/~sgtatham/putty/${v}/  (sorgente: https://git.tartarus.org/simon/putty.git)`,
+    'e usati solo per le sessioni messe in compatibilità con apparati vecchi.', '',
+    fs.readFileSync(args['putty-license'], 'utf8').trimEnd(), '');
+}
+
 // ---- librerie JavaScript e font inclusi nell'interfaccia
 out.push(line, 'Librerie JavaScript e font inclusi nell\'interfaccia', line, '');
 for (const name of Object.keys(pkg.dependencies).sort()) {

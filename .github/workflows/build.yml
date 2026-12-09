@@ -45,8 +45,46 @@ jobs:
           name: busybox-info
           path: bbinfo/
 
+  # PuTTY plink.exe e pscp.exe (client legacy per apparati vecchi), dal sito ufficiale,
+  # verificati con le somme SHA-256 pubblicate per la stessa versione
+  putty:
+    runs-on: ubuntu-latest
+    env:
+      PUTTY_VERSION: '0.85'
+    steps:
+      - name: Scarica e verifica plink.exe e pscp.exe
+        run: |
+          set -euo pipefail
+          base="https://the.earth.li/~sgtatham/putty/$PUTTY_VERSION"
+          mkdir -p putty/w64
+          curl -fsSL --retry 3 -o putty/sha256sums "$base/sha256sums"
+          for f in plink pscp; do
+            curl -fsSL --retry 3 -o "putty/w64/$f.exe" "$base/w64/$f.exe"
+          done
+          cd putty
+          grep -E ' w64/(plink|pscp)\.exe$' sha256sums > check.txt
+          test "$(wc -l < check.txt)" -eq 2
+          sha256sum -c check.txt
+          head -c 2 w64/plink.exe | grep -q MZ
+
+      - name: Licenza di PuTTY (MIT) dal sorgente della stessa versione
+        run: |
+          set -euo pipefail
+          base="https://the.earth.li/~sgtatham/putty/$PUTTY_VERSION"
+          curl -fsSL --retry 3 -o putty-src.tar.gz "$base/putty-$PUTTY_VERSION.tar.gz"
+          tar -xzf putty-src.tar.gz "putty-$PUTTY_VERSION/LICENCE"
+          mkdir puttyinfo
+          cp "putty-$PUTTY_VERSION/LICENCE" puttyinfo/putty-LICENCE.txt
+          echo "$PUTTY_VERSION" > puttyinfo/putty-version.txt
+          mv putty/w64/plink.exe putty/w64/pscp.exe puttyinfo/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: putty
+          path: puttyinfo/
+
   windows:
-    needs: busybox
+    needs: [busybox, putty]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -73,6 +111,18 @@ jobs:
           name: busybox-info
           path: bbinfo
 
+      - name: PuTTY plink/pscp (client legacy) dal job putty
+        uses: actions/download-artifact@v4
+        with:
+          name: putty
+          path: puttyinfo
+
+      - name: Copia plink.exe e pscp.exe tra le risorse
+        shell: pwsh
+        run: |
+          Copy-Item puttyinfo/plink.exe src-tauri/resources/plink.exe
+          Copy-Item puttyinfo/pscp.exe src-tauri/resources/pscp.exe
+
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-about
@@ -95,7 +145,8 @@ jobs:
         run: |
           cargo about generate -m src-tauri/Cargo.toml src-tauri/about.hbs -o rust-licenses.txt
           $commit = (Get-Content bbinfo/busybox-commit.txt -Raw).Trim()
-          node scripts/third-party.mjs --rust rust-licenses.txt --busybox-license bbinfo/busybox-LICENSE.txt --busybox-commit $commit --out out/THIRD-PARTY-NOTICES.txt
+          $putty = (Get-Content puttyinfo/putty-version.txt -Raw).Trim()
+          node scripts/third-party.mjs --rust rust-licenses.txt --busybox-license bbinfo/busybox-LICENSE.txt --busybox-commit $commit --putty-license puttyinfo/putty-LICENCE.txt --putty-version $putty --out out/THIRD-PARTY-NOTICES.txt
 
       - uses: actions/upload-artifact@v4
         with:

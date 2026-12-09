@@ -14,9 +14,11 @@
 #   m put <name> <local file> [remote folder]  upload (default: home)
 #   m help
 #
-# sessions.conf format: name|protocol|host|port|user|auth|colour|keepalive|reconnect
+# sessions.conf format: name|protocol|host|port|user|auth|colour|keepalive|reconnect|compat
 #   (auth: key | password | none; keepalive and reconnect: 1 | 0, empty = 1;
-#    colour: rosso arancio giallo verde azzurro blu viola rosa, the internal names)
+#    colour: rosso arancio giallo verde azzurro blu viola rosa, the internal names;
+#    compat: empty = modern SSH; "Opt=+alg,alg;Opt2=+alg" = old algorithms turned back on
+#    for Windows OpenSSH; "plink" / "plink1" = PuTTY plink, SSH-2 / SSH-1, for what OpenSSH dropped)
 #
 # Texts come from lang/m-<language>.sh (LT_LANG, set by LightTerm); English is the fallback.
 
@@ -24,6 +26,7 @@ DATA="${LT_DATA:-$HOME/.lightterm}"
 DB="$DATA/sessions.conf"
 ALIASES="$DATA/sessions-aliases.sh"
 KEY="$HOME/.ssh/id_ed25519"
+PLINK_EXE="${LT_BIN:-${0%/*}}/plink.exe"
 mkdir -p "$DATA" && touch "$DB"
 
 E=$(printf '\033')
@@ -122,13 +125,27 @@ load() {
     *) line=$(grep . "$DB" | sed -n "${1}p") ;;
   esac
   [ -n "$line" ] || return 1
-  IFS='|' read -r S_NAME S_PROTO S_HOST S_PORT S_USER S_AUTH S_COLOR S_KA S_AR <<EOF
+  IFS='|' read -r S_NAME S_PROTO S_HOST S_PORT S_USER S_AUTH S_COLOR S_KA S_AR S_LEGACY <<EOF
 $line
 EOF
   # sessions created by older versions: options on
   [ "$S_KA" = 0 ] || S_KA=1
   [ "$S_AR" = 0 ] || S_AR=1
+  S_LEGACY=${S_LEGACY%%|*}
+  legacy_args
 }
+
+# compatibility with old devices (field 10) -> LEGACY_ARGS for ssh/scp, PLINK = "" | 2 | 1 (SSH version)
+legacy_args() {
+  LEGACY_ARGS=""; PLINK=""
+  case "$S_LEGACY" in
+    plink1) PLINK=1 ;;
+    plink) PLINK=2 ;;
+    ?*) _o=$IFS; IFS=';'; for _x in $S_LEGACY; do LEGACY_ARGS="$LEGACY_ARGS -o $_x"; done; IFS=$_o ;;
+  esac
+}
+# value for the tab's OLD badge: 0 = modern, 1 = old algorithms, p = legacy client
+old_flag() { if [ -n "$PLINK" ]; then OLD=p; elif [ -n "$S_LEGACY" ]; then OLD=1; else OLD=0; fi; }
 
 # State of the tab's LEDs (written by LightTerm): KA=0/1, AR=0/1.
 # Read with the `read` builtin (no extra process on Windows).
@@ -153,10 +170,10 @@ list() {
     sayf "$L_NO_SESSIONS" "${B}m add${N}"
     return 1
   fi
-  pad "$L_H_NAME" 14; _h1=$P; pad "$L_H_TYPE" 7; _h2=$P; pad "$L_H_DEST" 34; _h3=$P; pad "$L_H_OPTS" 8; _h4=$P
+  pad "$L_H_NAME" 14; _h1=$P; pad "$L_H_TYPE" 7; _h2=$P; pad "$L_H_DEST" 34; _h3=$P; pad "$L_H_OPTS" 12; _h4=$P
   printf '\n  %s#     %s %s %s %s %s%s\n' "$D" "$_h1" "$_h2" "$_h3" "$_h4" "$L_H_ACCESS" "$N"
   i=0
-  grep . "$DB" | while IFS='|' read -r n p h po u a col ka ar; do
+  grep . "$DB" | while IFS='|' read -r n p h po u a col ka ar lg; do
     i=$((i + 1))
     case "$a" in
       key) acc="${G}$L_ACC_KEY${N}" ;;
@@ -168,8 +185,10 @@ list() {
       if [ "$ka" = 0 ]; then o1="${D}KA${N}"; else o1="${G}KA${N}"; fi
       if [ "$ar" = 0 ]; then o2="${D}AR${N}"; else o2="${G}AR${N}"; fi
     else o1="${D}--${N}"; o2="  "; fi
+    # OLD = compatibility with old devices (weak algorithms or legacy client)
+    case "$lg" in '') o3="   " ;; *) o3="${Y}OLD${N}" ;; esac
     color_set "$col"
-    printf '  %s%-3s%s %s %s%-14s%s %-7s %-34s %s %s    %s\n' "$C" "$i" "$N" "$CD" "$B" "$n" "$N" "$p" "${u:+$u@}$h:$po" "$o1" "$o2" "$acc"
+    printf '  %s%-3s%s %s %s%-14s%s %-7s %-34s %s %s %s    %s\n' "$C" "$i" "$N" "$CD" "$B" "$n" "$N" "$p" "${u:+$u@}$h:$po" "$o1" "$o2" "$o3" "$acc"
   done
   printf '\n'
 }
@@ -186,9 +205,15 @@ open_once() {
   if [ "$KA" = 1 ]; then SSH_KEEPALIVE=$SSH_KEEPALIVE_ON; else SSH_KEEPALIVE=$SSH_KEEPALIVE_OFF; fi
   case "$S_PROTO" in
     ssh)
+      if [ -n "$PLINK" ]; then
+        # legacy client: PuTTY plink (SSH-1, DSA keys, ciphers that OpenSSH dropped)
+        if [ ! -f "$PLINK_EXE" ]; then err "$L_NO_PLINK"; return 127; fi
+        "$PLINK_EXE" -ssh -"$PLINK" -t -P "$S_PORT" ${S_USER:+-l "$S_USER"} "$S_HOST"
+        return
+      fi
       # shellcheck disable=SC2086
-      if [ -n "$S_USER" ]; then ssh $SSH_KEEPALIVE -p "$S_PORT" "$S_USER@$S_HOST"
-      else ssh $SSH_KEEPALIVE -p "$S_PORT" "$S_HOST"; fi
+      if [ -n "$S_USER" ]; then ssh $SSH_KEEPALIVE $LEGACY_ARGS -p "$S_PORT" "$S_USER@$S_HOST"
+      else ssh $SSH_KEEPALIVE $LEGACY_ARGS -p "$S_PORT" "$S_HOST"; fi
       ;;
     telnet)
       if command -v telnet >/dev/null 2>&1; then telnet "$S_HOST" "$S_PORT"
@@ -215,13 +240,74 @@ ask_reconnect() {
   return 0
 }
 
+# The server refused every algorithm of a modern SSH: find out what it offers
+# (a short test connection, repeated for each kind: key exchange, host key, cipher, MAC),
+# turn back on only those that the SSH of Windows still has, or else offer the legacy client.
+# rc 0 = new settings saved, try again.
+detect_legacy() {
+  [ "$S_PROTO" = ssh ] && [ -z "$PLINK" ] || return 1
+  _orig=$S_LEGACY; _acc=$S_LEGACY; _found=""; _need=""; _i=0
+  while [ "$_i" -lt 5 ]; do
+    _i=$((_i + 1))
+    S_LEGACY=$_acc; legacy_args
+    # shellcheck disable=SC2086
+    _out=$(ssh -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new $LEGACY_ARGS \
+      -p "$S_PORT" "${S_USER:+$S_USER@}$S_HOST" exit 2>&1)
+    case "$_out" in
+      *"major versions differ"*|*"rotocol version 1"*) _need=1; break ;;
+      *"Their offer:"*) ;;
+      *) break ;;
+    esac
+    _offer=${_out##*Their offer: }
+    _offer=${_offer%%[!A-Za-z0-9@.,_+-]*}
+    case "$_out" in
+      *"key exchange method"*) _k=KexAlgorithms; _q=kex ;;
+      *"host key type"*) _k=HostKeyAlgorithms; _q=key ;;
+      *"cipher"*) _k=Ciphers; _q=cipher ;;
+      *"MAC"*) _k=MACs; _q=mac ;;
+      *) break ;;
+    esac
+    _sup=$(ssh -Q "$_q" 2>/dev/null | tr -d '\r')
+    _ok=""; _o=$IFS; IFS=','
+    for _a in $_offer; do
+      case "
+$_sup
+" in *"
+$_a
+"*) _ok="${_ok:+$_ok,}$_a" ;; esac
+    done
+    IFS=$_o
+    if [ -z "$_ok" ]; then _need=2; _found="$_found $_offer"; break; fi
+    _acc="${_acc:+$_acc;}$_k=+$_ok"
+    [ "$_k" = HostKeyAlgorithms ] && _acc="$_acc;PubkeyAcceptedAlgorithms=+$_ok"
+    _found="$_found $_ok"
+  done
+  S_LEGACY=$_orig; legacy_args
+  if [ -n "$_need" ]; then
+    if [ "$_need" = 1 ]; then warn "$L_SSH1"; else printf "%s!%s $L_OLD_PLINK\n" "$Y" "$N" "${_found# }"; fi
+    if [ ! -f "$PLINK_EXE" ]; then err "$L_NO_PLINK"; return 1; fi
+    yes_no "$L_ASK_PLINK" y || return 1
+    if [ "$_need" = 1 ]; then _acc=plink1; else _acc=plink; fi
+  elif [ "$_acc" != "$_orig" ]; then
+    printf "%s!%s $L_OLD_FOUND\n" "$Y" "$N" "${_found# }"
+    yes_no "$L_ASK_COMPAT" y || return 1
+  else
+    return 1
+  fi
+  set_field "$S_NAME" 10 "$_acc"
+  S_LEGACY=$_acc; legacy_args
+  okf "$L_COMPAT_SAVED" "$S_NAME"
+  return 0
+}
+
 connect() {
   if ! load "$1"; then errf "$L_NOT_FOUND" "$1"; return 1; fi
   title "$S_NAME"
   # the tab shows the session name while the connection is open
   color_set "$S_COLOR"
-  osc "session;$S_NAME;$CH;$S_KA;$S_AR"
-  tries=0
+  old_flag
+  osc "session;$S_NAME;$CH;$S_KA;$S_AR;$OLD"
+  tries=0; probed=0
   while :; do
     say "${D}$L_CONNECTING ${N}${B}$S_NAME${N}${D} ($S_PROTO ${S_USER:+$S_USER@}$S_HOST:$S_PORT)…${N}"
     t0=$(date +%s 2>/dev/null || echo 0)
@@ -230,19 +316,30 @@ connect() {
     osc "autopass-off"
     t1=$(date +%s 2>/dev/null || echo 0)
     read_state # the "AR" LED may have changed while the connection was open
-    if [ "$S_PROTO" = ssh ] && [ "$rc" -eq 255 ] && [ "$AR" != 1 ]; then
+    # dropped connection: 255 from ssh, any error from plink
+    drop=0
+    if [ "$S_PROTO" = ssh ] && { [ "$rc" -eq 255 ] || { [ -n "$PLINK" ] && [ "$rc" -ne 0 ]; }; }; then drop=1; fi
+    # refused at once by an old device: look for the algorithms it needs (once)
+    if [ "$drop" = 1 ] && [ "$probed" = 0 ] && [ "$tries" -eq 0 ] && [ $((t1 - t0)) -lt 10 ]; then
+      probed=1
+      if detect_legacy; then
+        old_flag; osc "session;$S_NAME;$CH;$S_KA;$S_AR;$OLD"
+        continue
+      fi
+    fi
+    if [ "$drop" = 1 ] && [ "$AR" != 1 ]; then
       [ $((t1 - t0)) -ge 10 ] && warn "$L_LOST_NO_AR"
       break
     fi
     # 255 = connection dropped (network, timeout, server restarted). If it drops at once
     # (under 10 s: wrong password, host unreachable) it does not insist.
-    if [ "$S_PROTO" = ssh ] && [ "$rc" -eq 255 ] && [ $((t1 - t0)) -ge 10 ]; then
+    if [ "$drop" = 1 ] && [ $((t1 - t0)) -ge 10 ]; then
       tries=$((tries + 1))
       delay=$((tries < 4 ? 5 : 15))
       ask_reconnect "$delay" || break
       continue
     fi
-    if [ "$S_PROTO" = ssh ] && [ "$rc" -eq 255 ] && [ "$tries" -gt 0 ]; then
+    if [ "$drop" = 1 ] && [ "$tries" -gt 0 ]; then
       # while reconnecting the server may not answer yet: try again
       tries=$((tries + 1))
       ask_reconnect 15 || break
@@ -256,6 +353,7 @@ connect() {
 
 # ---------- public key (equivalent of ssh-copy-id) ----------
 copy_key() {
+  if [ -n "$PLINK" ]; then warn "$L_KEY_PLINK"; return 1; fi
   if [ ! -f "$KEY.pub" ]; then
     sayf "$L_KEYGEN" "$KEY"
     mkdir -p "$HOME/.ssh"
@@ -263,12 +361,14 @@ copy_key() {
   fi
   sayf "$L_COPYKEY" "${B}$S_USER@$S_HOST${N}"
   osc "autopass;$S_NAME;$S_USER;$S_PROTO;$S_HOST"
-  ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 -p "$S_PORT" "$S_USER@$S_HOST" \
+  # shellcheck disable=SC2086
+  ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 $LEGACY_ARGS -p "$S_PORT" "$S_USER@$S_HOST" \
     'umask 077; mkdir -p ~/.ssh && k=$(cat) && (grep -qxF "$k" ~/.ssh/authorized_keys 2>/dev/null || printf "%s\n" "$k" >> ~/.ssh/authorized_keys)' \
     < "$KEY.pub"
   osc "autopass-off"
   # check: login without a password?
-  if ssh -o BatchMode=yes -o ConnectTimeout=8 -p "$S_PORT" "$S_USER@$S_HOST" true 2>/dev/null; then
+  # shellcheck disable=SC2086
+  if ssh -o BatchMode=yes -o ConnectTimeout=8 $LEGACY_ARGS -p "$S_PORT" "$S_USER@$S_HOST" true 2>/dev/null; then
     ok "$L_KEY_OK"
     return 0
   fi
@@ -295,6 +395,13 @@ change_opts() {
   ask_opts "$S_KA" "$S_AR"
   set_field "$S_NAME" 8 "$OPT_KA"
   set_field "$S_NAME" 9 "$OPT_AR"
+  # compatibility with old devices
+  if [ -n "$S_LEGACY" ]; then
+    printf "$L_ASK_LEGACY_OFF " "$S_LEGACY"
+    if yes_no "" n; then set_field "$S_NAME" 10 ""; okf "$L_COMPAT_OFF" "$S_NAME"; fi
+  elif [ -f "$PLINK_EXE" ] && yes_no "$L_ASK_LEGACY_ON" n; then
+    set_field "$S_NAME" 10 plink; okf "$L_COMPAT_SAVED" "$S_NAME"
+  fi
   okf "$L_OPTS_SAVED" "$S_NAME"
 }
 
@@ -337,10 +444,13 @@ add() {
     osc "savepass;$name;$(printf '%s' "$pass" | base64 | tr -d '\n')"
     auth=password
   fi
-  printf '%s|%s|%s|%s|%s|%s|%s|%s|%s\n' "$name" "$proto" "$host" "$port" "$user" "$auth" "$color" "$OPT_KA" "$OPT_AR" >> "$DB"
+  printf '%s|%s|%s|%s|%s|%s|%s|%s|%s|\n' "$name" "$proto" "$host" "$port" "$user" "$auth" "$color" "$OPT_KA" "$OPT_AR" >> "$DB"
   S_NAME=$name S_PROTO=$proto S_HOST=$host S_PORT=$port S_USER=$user S_AUTH=$auth S_COLOR=$color S_KA=${OPT_KA:-1} S_AR=${OPT_AR:-1}
+  S_LEGACY=""; legacy_args
+  # an old device is recognised now, before copying the key
+  [ "$proto" = ssh ] && detect_legacy
 
-  if [ "$proto" = ssh ] && yes_no "$L_ASK_COPYKEY" y; then
+  if [ "$proto" = ssh ] && [ -z "$PLINK" ] && yes_no "$L_ASK_COPYKEY" y; then
     if copy_key; then
       set_auth "$name" key
       if [ -n "$pass" ] && yes_no "$L_ASK_DELPASS" y; then

@@ -73,7 +73,7 @@ L_HELP="m - LightTerm SSH/Telnet sessions
   m pass <name>         change or save the password
   m key <name>          copy the public key to the server (like ssh-copy-id)
   m color <name>        tab colour of the session
-  m opts <name>         default keepalive and automatic reconnection
+  m opts <name>         keepalive, automatic reconnection, compatibility with old devices
   m keys                every keyboard and mouse shortcut
   m get <name> <remote file> [folder]        download (default: Downloads)
   m put <name> <local file> [remote folder]  upload (default: home)"
@@ -124,3 +124,16 @@ show_keys() {
   k "<session name>" "open the session (alias)"
   printf '\n'
 }
+
+# compatibility with old devices
+L_OLD_FOUND="The server only accepts old algorithms: %s"
+L_ASK_COMPAT="Turn on compatibility for this session and try again? (weak encryption)"
+L_COMPAT_SAVED="Compatibility saved for %s: use it only on trusted networks"
+L_OLD_PLINK="The server needs algorithms that the SSH of Windows no longer has: %s"
+L_SSH1="The server only speaks the old SSH-1 protocol"
+L_ASK_PLINK="Use the legacy client (PuTTY plink) for this session?"
+L_NO_PLINK="The legacy client (plink.exe) is not included in this build of LightTerm"
+L_KEY_PLINK="Key copy is not available with the legacy client: the saved password is used"
+L_ASK_LEGACY_ON="Use the legacy client (PuTTY plink: SSH-1, DSA keys, old ciphers) for this session?"
+L_ASK_LEGACY_OFF="Compatibility with old devices is on (%s): turn it off?"
+L_COMPAT_OFF="Compatibility turned off for %s"

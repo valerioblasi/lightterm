@@ -100,7 +100,7 @@ admin@prod-db:~$ <span class="cur"></span></pre>
         <div>
           <h3>Sessions with the m command</h3>
           <p>The <code>m</code> command lists the saved SSH and Telnet sessions: type a number or a name to open one. Every session also becomes a command of its own, so <code>vm01</code> is enough.</p>
-          <ul><li><code>m add</code> asks only for name, host, user, colour and options.</li><li>The SSH key is copied to the server; when that is not possible, the password is saved, encrypted by Windows.</li><li><code>m keys</code> lists every shortcut.</li></ul>
+          <ul><li><code>m add</code> asks only for name, host, user, colour and options.</li><li>The SSH key is copied to the server; when that is not possible, the password is saved, encrypted by Windows.</li><li><code>m keys</code> lists every shortcut.</li><li>Old switches and servers: weak algorithms are turned back on only for the sessions that need them, and PuTTY plink handles SSH-1 and DSA.</li></ul>
         </div>
         <div class="shot"><img src="site-img/en/m-menu.webp" width="1400" height="379" alt="The m command menu with saved sessions, each with its own colour" loading="lazy"></div>
       </div>
@@ -195,7 +195,7 @@ admin@prod-db:~$ <span class="cur"></span></pre>
     <div class="wrap"><div class="prose">
       <h2>Privacy and license</h2>
       <p>LightTerm collects no data, sends no statistics and connects to nothing except the servers you open. Settings, sessions and encrypted passwords stay in the <code>LightTerm-data</code> folder next to the executable.</p>
-      <p>The code is free software under the <a href="https://github.com/valerioblasi/lightterm/blob/main/LICENSE">MIT license</a>. LightTerm includes BusyBox (GPLv2), xterm.js, Tauri and other open source components: licenses and links to the sources are in <a href="https://github.com/valerioblasi/lightterm/releases/latest/download/THIRD-PARTY-NOTICES.txt">THIRD-PARTY-NOTICES.txt</a>, attached to every release.</p>
+      <p>The code is free software under the <a href="https://github.com/valerioblasi/lightterm/blob/main/LICENSE">MIT license</a>. LightTerm includes BusyBox (GPLv2), PuTTY plink/pscp (MIT), xterm.js, Tauri and other open source components: licenses and links to the sources are in <a href="https://github.com/valerioblasi/lightterm/releases/latest/download/THIRD-PARTY-NOTICES.txt">THIRD-PARTY-NOTICES.txt</a>, attached to every release.</p>
       <p>Bug reports and ideas: <a href="https://github.com/valerioblasi/lightterm/issues">GitHub Issues</a>.</p>
     </div></div>
   </section>

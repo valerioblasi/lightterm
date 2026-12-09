@@ -375,7 +375,7 @@ function setupAutoLogin(tab) {
   const st = { name: null, user: null, proto: '', prompt: PASS_PROMPT, until: 0, passSent: false, userSent: false };
 
   term.parser.registerOscHandler(7777, (data) => {
-    const [tok, cmd, a = '', b = '', c = '', d = ''] = data.split(';');
+    const [tok, cmd, a = '', b = '', c = '', d = '', ...rest] = data.split(';');
     if (!tab.token || tok !== tab.token || !tauri) return true; // ignorato
     if (cmd === 'savepass') {
       tauri.invoke('vault_set', { name: a, secret: b64decode(b) })
@@ -398,7 +398,7 @@ function setupAutoLogin(tab) {
       if (a === 'get') queueDownload(b, p1, p2 || null, tab);
       else if (a === 'put') queueUpload(b, p1, p2, tab);
     } else if (cmd === 'session') {
-      sessionStarted(tab, a, b, c, d);
+      sessionStarted(tab, a, b, c, d, rest[0]);
     } else if (cmd === 'tabcolor') {
       // `m color`: nuovo colore della sessione, sostituisce quello scelto col clic destro
       if (settings.tabStyles[a]) { delete settings.tabStyles[a].color; saveSettings(settings); }
@@ -565,7 +565,7 @@ function profileMl(t) {
 }
 
 /** `m` ha aperto una sessione nella scheda: nome, colore, LED ricordati. */
-function sessionStarted(t, name, hex, ka, ar) {
+function sessionStarted(t, name, hex, ka, ar, old) {
   t.sessionName = name;
   t.title = name;
   t.remoteCwd = null;
@@ -573,6 +573,8 @@ function sessionStarted(t, name, hex, ka, ar) {
   // KA e AR arrivano da sessions.conf: contengono già l'ultima modifica fatta con i LED
   t.ka = ka !== '0';
   t.ar = ar !== '0';
+  // compatibilità con apparati vecchi: '1' = algoritmi deboli riattivati, 'p' = client legacy (plink)
+  t.old = old === '1' || old === 'p' ? old : null;
   t.ml = settings.pasteConfirm; // prima apertura: valore predefinito
   applySessionStyle(t); // nome/colore del clic destro e LED ML ricordati per questa sessione
   pushTabState(t);
@@ -582,6 +584,7 @@ function sessionStarted(t, name, hex, ka, ar) {
 
 function sessionEnded(t) {
   t.sessionName = null;
+  t.old = null;
   t.customTitle = null;
   t.color = null;
   t.ml = profileMl(t);
@@ -678,6 +681,9 @@ function renderLeds() {
   ledsEl.querySelector('[data-led=ml]').title = tr(t.ml ? 'led.ml.on' : 'led.ml.off');
   ledsEl.querySelector('[data-led=ka]').title = tr(t.ka ? 'led.ka.on' : 'led.ka.off');
   ledsEl.querySelector('[data-led=ar]').title = tr(t.ar ? 'led.ar.on' : 'led.ar.off');
+  const old = ledsEl.querySelector('[data-led=old]');
+  old.hidden = !(ses && t.old);
+  old.title = t.old === 'p' ? tr('led.oldPlink') : tr('led.old');
   // sotto la barra di ricerca (o l'etichetta della ricerca fissata), se visibili
   const bar = !$('#search').hidden ? $('#search') : (!$('#search-chip').hidden ? $('#search-chip') : null);
   ledsEl.style.top = bar ? `${bar.offsetTop + bar.offsetHeight + 6}px` : '6px';
@@ -1638,7 +1644,8 @@ $('#about-open-data').onclick = () => {
 $('#about-copy').onclick = () => {
   const lines = [`LightTerm v${$('#about-version').textContent.replace(/^v/, '')}`, $('#about-build').textContent,
     `${tr('set.dataDir')}: ${$('#about-data').textContent}`, `${tr('set.diagLog')}: ${$('#about-log').textContent}`,
-    `${tr('set.program')}: ${$('#about-exe').textContent}`, `${tr('set.engine')}: ${$('#about-engine').textContent}`];
+    `${tr('set.program')}: ${$('#about-exe').textContent}`, `${tr('set.engine')}: ${$('#about-engine').textContent}`,
+    `${tr('set.components')}: ${$('#about-components').textContent}`];
   copyText(lines.join('\n'));
 };
 

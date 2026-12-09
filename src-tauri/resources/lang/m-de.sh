@@ -72,7 +72,7 @@ L_HELP="m - SSH/Telnet-Sitzungen von LightTerm
   m pass <Name>         Passwort ändern oder speichern
   m key <Name>          öffentlichen Schlüssel auf den Server kopieren (wie ssh-copy-id)
   m color <Name>        Tabfarbe der Sitzung
-  m opts <Name>         Standard für Keepalive und automatische Wiederverbindung
+  m opts <Name>         Keepalive, automatische Wiederverbindung, Kompatibilität mit alten Geräten
   m keys                alle Tastatur- und Mauskürzel
   m get <Name> <entfernte Datei> [Ordner]          herunterladen (Standard: Downloads)
   m put <Name> <lokale Datei> [entfernter Ordner]  hochladen (Standard: Home)"
@@ -123,3 +123,16 @@ show_keys() {
   k "<Sitzungsname>" "öffnet die Sitzung (Alias)"
   printf '\n'
 }
+
+# Kompatibilität mit alten Geräten
+L_OLD_FOUND="Der Server akzeptiert nur alte Algorithmen: %s"
+L_ASK_COMPAT="Kompatibilität für diese Sitzung einschalten und erneut versuchen? (schwache Verschlüsselung)"
+L_COMPAT_SAVED="Kompatibilität für %s gespeichert: nur in vertrauenswürdigen Netzen verwenden"
+L_OLD_PLINK="Der Server braucht Algorithmen, die das SSH von Windows nicht mehr hat: %s"
+L_SSH1="Der Server spricht nur das alte Protokoll SSH-1"
+L_ASK_PLINK="Den Legacy-Client (PuTTY plink) für diese Sitzung verwenden?"
+L_NO_PLINK="Der Legacy-Client (plink.exe) ist in diesem Build von LightTerm nicht enthalten"
+L_KEY_PLINK="Mit dem Legacy-Client ist kein Schlüsselkopieren möglich: Das gespeicherte Passwort wird verwendet"
+L_ASK_LEGACY_ON="Den Legacy-Client (PuTTY plink: SSH-1, DSA-Schlüssel, alte Chiffren) für diese Sitzung verwenden?"
+L_ASK_LEGACY_OFF="Die Kompatibilität mit alten Geräten ist an (%s): ausschalten?"
+L_COMPAT_OFF="Kompatibilität für %s ausgeschaltet"
