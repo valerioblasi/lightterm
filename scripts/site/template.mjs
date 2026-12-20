@@ -109,6 +109,8 @@ admin@prod-db:~$ <span class="cur"></span></pre>
       </div>
     </div>
 
+    <div class="demo shot"><img src="${root}site-img/demo-${L === 'it' ? 'it' : 'en'}.gif" width="960" height="540" alt="${t.demoAlt}" loading="lazy"></div>
+
     <ul class="facts">
       ${t.facts.map((f) => `<li>${f}</li>`).join('\n      ')}
     </ul>

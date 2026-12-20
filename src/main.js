@@ -1855,7 +1855,7 @@ async function commitSel(idx = pk?.sel) {
   if (!th) return;
   saveTheme(th, !!it.vs);
   closePicker(false);
-  toast(`Tema: ${th.name}`);
+  toast(tr('picker.applied', { name: th.name }));
 }
 
 pickerInput.addEventListener('input', () => { pk.sel = 0; renderPicker(); previewSel(); });

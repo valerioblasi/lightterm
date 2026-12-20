@@ -163,6 +163,7 @@ export default {
   'picker.remove': 'Remove imported theme',
   'picker.none': 'No theme found',
   'picker.unreadable': 'Theme not readable: {error}',
+  'picker.applied': 'Theme: {name}',
   'picker.imported': 'Theme imported: {name}',
   'picker.invalid': 'Invalid file: {error}',
 

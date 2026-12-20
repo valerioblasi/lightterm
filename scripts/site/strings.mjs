@@ -2,6 +2,7 @@
 
 export const STRINGS = {
   en: {
+    demoAlt: 'LightTerm in action: the m menu, a session with coloured keywords, a file upload and a theme change',
     shots: 'en',
     readme: 'README.md',
     title: 'LightTerm, the lightweight terminal for Windows 11',
@@ -92,6 +93,7 @@ export const STRINGS = {
   },
 
   it: {
+    demoAlt: 'LightTerm in azione: il menu di m, una sessione con parole chiave colorate, un caricamento di file e un cambio di tema',
     shots: 'it',
     readme: 'README.it.md',
     title: 'LightTerm, il terminale leggero per Windows 11',
@@ -182,6 +184,7 @@ export const STRINGS = {
   },
 
   fr: {
+    demoAlt: 'LightTerm en action : le menu de m, une session avec des mots-clés colorés, un envoi de fichier et un changement de thème',
     shots: 'fr',
     readme: 'README.fr.md',
     title: 'LightTerm, le terminal léger pour Windows 11',
@@ -272,6 +275,7 @@ export const STRINGS = {
   },
 
   es: {
+    demoAlt: 'LightTerm en acción: el menú de m, una sesión con palabras clave en color, una subida de archivo y un cambio de tema',
     shots: 'es',
     readme: 'README.es.md',
     title: 'LightTerm, el terminal ligero para Windows 11',
@@ -362,6 +366,7 @@ export const STRINGS = {
   },
 
   de: {
+    demoAlt: 'LightTerm in Aktion: das Menü von m, eine Sitzung mit farbigen Schlüsselwörtern, ein Datei-Upload und ein Themewechsel',
     shots: 'de',
     readme: 'README.de.md',
     title: 'LightTerm, das schlanke Terminal für Windows 11',

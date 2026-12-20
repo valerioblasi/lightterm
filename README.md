@@ -5,7 +5,7 @@
 A lightweight, portable terminal for **Windows 11**: one `.exe`, nothing to install, a small Linux
 shell built in, saved SSH and Telnet sessions and keywords coloured as the output arrives.
 
-![A LightTerm session](docs/site-img/en/sessione.webp)
+![LightTerm in action: the m menu, a session with coloured keywords, a file upload and a theme change](docs/site-img/demo-en.gif)
 
 - **One file:** `LightTerm.exe`, no installation and no administrator rights. Built with [Tauri 2](https://tauri.app) on the WebView2 already in Windows 11
 - **Linux shell included:** [busybox-w32](https://github.com/rmyorston/busybox-w32) (`sh`, `ls`, `grep`, `sed`, `awk`, `vi`, `tar`…), no VM and no WSL needed

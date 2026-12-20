@@ -59,6 +59,7 @@ h1 { font: 600 clamp(36px, 5vw, 58px)/1.08 var(--mono); letter-spacing: -0.02em;
 @media (prefers-reduced-motion: no-preference) { .cur { animation: blink 1.1s steps(1) infinite; } }
 @keyframes blink { 50% { opacity: 0; } }
 
+.demo { margin: 36px 0 0; box-shadow: 0 24px 48px -28px rgba(24, 32, 43, .55); }
 .facts { display: flex; flex-wrap: wrap; gap: 10px 36px; padding: 22px 0 0; margin: 40px 0 0; border-top: 1px solid var(--rule); list-style: none; font-size: 15px; color: var(--muted); }
 .facts b { color: var(--ink); font-weight: 600; }
 
