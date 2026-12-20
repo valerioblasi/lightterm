@@ -14,6 +14,8 @@ Eintreffen der Ausgabe eingefärbt werden.
 - **Terminal-Engine:** [xterm.js](https://xtermjs.org), dieselbe wie im Terminal von VS Code
 - **Sprachen:** Englisch, Italienisch, Französisch, Spanisch und Deutsch, für die Oberfläche wie für den Befehl `m`
 
+Eine schlanke, kostenlose Alternative zu PuTTY, MobaXterm, SecureCRT und Windows Terminal für alle, die mit Servern und Netzwerkgeräten arbeiten.
+
 Website: <https://valerioblasi.github.io/lightterm/de/>
 
 ## Warum es das gibt
@@ -216,3 +218,5 @@ Die exe enthält plink/pscp von PuTTY (MIT) und busybox-w32 (GPLv2), unveränder
 [offiziellen Quellcode](https://github.com/rmyorston/busybox-w32) gebaut: Die verwendete Revision und der
 Lizenztext stehen in `THIRD-PARTY-NOTICES.txt`, das jedem Release beiliegt, zusammen mit den Lizenzen der
 JavaScript-Bibliotheken, der Schriften (OFL und UFL) und der enthaltenen Rust-Bibliotheken.
+
+PuTTY, MobaXterm, SecureCRT und Windows Terminal sind Marken ihrer jeweiligen Inhaber; LightTerm ist ein unabhängiges Projekt und steht in keiner Verbindung zu ihnen.

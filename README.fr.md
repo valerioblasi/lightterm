@@ -13,6 +13,8 @@ Linux intégré, des sessions SSH et Telnet enregistrées et des mots-clés colo
 - **Moteur du terminal :** [xterm.js](https://xtermjs.org), le même que le terminal de VS Code
 - **Langues :** anglais, italien, français, espagnol et allemand, pour l'interface comme pour la commande `m`
 
+Une alternative légère et gratuite à PuTTY, MobaXterm, SecureCRT et Windows Terminal pour qui travaille sur des serveurs et des équipements réseau.
+
 Site : <https://valerioblasi.github.io/lightterm/fr/>
 
 ## Pourquoi il existe
@@ -215,3 +217,5 @@ L'exe inclut plink/pscp de PuTTY (MIT) et busybox-w32 (GPLv2), compilé sans mod
 [source officielle](https://github.com/rmyorston/busybox-w32) : la révision utilisée et le texte de la
 licence se trouvent dans `THIRD-PARTY-NOTICES.txt`, joint à chaque version avec les licences des
 bibliothèques JavaScript, des polices (OFL et UFL) et des bibliothèques Rust incluses.
+
+PuTTY, MobaXterm, SecureCRT et Windows Terminal sont des marques de leurs propriétaires respectifs ; LightTerm est un projet indépendant, sans lien avec eux.

@@ -13,6 +13,8 @@ Linux integrado, sesiones SSH y Telnet guardadas y palabras clave coloreadas a m
 - **Motor del terminal:** [xterm.js](https://xtermjs.org), el mismo del terminal de VS Code
 - **Idiomas:** inglés, italiano, francés, español y alemán, tanto la interfaz como el comando `m`
 
+Una alternativa ligera y gratuita a PuTTY, MobaXterm, SecureCRT y Windows Terminal para quien trabaja con servidores y equipos de red.
+
 Sitio web: <https://valerioblasi.github.io/lightterm/es/>
 
 ## Por qué existe
@@ -215,3 +217,5 @@ El exe incluye plink/pscp de PuTTY (MIT) y busybox-w32 (GPLv2), compilado sin ca
 [código oficial](https://github.com/rmyorston/busybox-w32): la revisión usada y el texto de la licencia
 están en `THIRD-PARTY-NOTICES.txt`, adjunto a cada versión junto con las licencias de las bibliotecas
 JavaScript, de las fuentes (OFL y UFL) y de las bibliotecas Rust incluidas.
+
+PuTTY, MobaXterm, SecureCRT y Windows Terminal son marcas de sus respectivos propietarios; LightTerm es un proyecto independiente y no está vinculado a ellos.

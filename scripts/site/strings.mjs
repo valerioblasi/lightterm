@@ -2,11 +2,14 @@
 
 export const STRINGS = {
   en: {
+    altH: 'A lightweight alternative to PuTTY, MobaXterm, SecureCRT and Windows Terminal',
+    altP: 'If you use PuTTY or SecureCRT to reach servers and network devices, LightTerm gives you saved sessions, encrypted passwords, file transfer and support for old devices. If you use Windows Terminal, you keep tabs and themes and gain a manager for SSH and Telnet sessions. All in one free, open source file, with nothing to install.',
+    altNote: 'PuTTY, MobaXterm, SecureCRT and Windows Terminal are trademarks of their respective owners. LightTerm is an independent project and is not affiliated with them.',
     demoAlt: 'LightTerm in action: the m menu, a session with coloured keywords, a file upload and a theme change',
     shots: 'en',
     readme: 'README.md',
     title: 'LightTerm, the lightweight terminal for Windows 11',
-    metaDesc: 'A free, portable terminal for Windows 11: SSH and Telnet sessions, a small Linux shell built in, colour-coded keywords and file transfers. One file, no installation.',
+    metaDesc: 'A free, portable terminal for Windows 11 and a lightweight alternative to PuTTY, MobaXterm and SecureCRT: SSH and Telnet sessions, a small Linux shell built in, colour-coded keywords and file transfers. One file, no installation.',
     navLabel: 'Sections', navFeatures: 'Features', navDownload: 'Download', navPrivacy: 'Privacy and license',
     langLabel: 'Language',
     h1: 'The lightweight terminal for Windows 11',
@@ -93,11 +96,14 @@ export const STRINGS = {
   },
 
   it: {
+    altH: "Un'alternativa leggera a PuTTY, MobaXterm, SecureCRT e Windows Terminal",
+    altP: 'Chi usa PuTTY o SecureCRT per collegarsi a server e apparati di rete trova in LightTerm le sessioni salvate, le password cifrate, il trasferimento file e il supporto agli apparati vecchi. Chi usa Windows Terminal ritrova le schede e i temi, con in più un gestore di sessioni SSH e Telnet. Tutto in un solo file gratuito e open source, senza installazione.',
+    altNote: 'PuTTY, MobaXterm, SecureCRT e Windows Terminal sono marchi dei rispettivi proprietari. LightTerm è un progetto indipendente e non è collegato a loro.',
     demoAlt: 'LightTerm in azione: il menu di m, una sessione con parole chiave colorate, un caricamento di file e un cambio di tema',
     shots: 'it',
     readme: 'README.it.md',
     title: 'LightTerm, il terminale leggero per Windows 11',
-    metaDesc: 'Terminale portabile e gratuito per Windows 11: sessioni SSH e Telnet, mini Linux incluso, parole chiave colorate, trasferimento file. Un solo file, niente installazione.',
+    metaDesc: 'Terminale portabile e gratuito per Windows 11, alternativa leggera a PuTTY, MobaXterm e SecureCRT: sessioni SSH e Telnet, mini Linux incluso, parole chiave colorate, trasferimento file. Un solo file, niente installazione.',
     navLabel: 'Sezioni', navFeatures: 'Funzioni', navDownload: 'Scarica', navPrivacy: 'Privacy e licenza',
     langLabel: 'Lingua',
     h1: 'Il terminale leggero per Windows 11',
@@ -184,11 +190,14 @@ export const STRINGS = {
   },
 
   fr: {
+    altH: 'Une alternative légère à PuTTY, MobaXterm, SecureCRT et Windows Terminal',
+    altP: 'Pour qui utilise PuTTY ou SecureCRT afin de joindre des serveurs et des équipements réseau, LightTerm offre les sessions enregistrées, les mots de passe chiffrés, le transfert de fichiers et la prise en charge des équipements anciens. Pour qui utilise Windows Terminal, on retrouve les onglets et les thèmes, avec en plus un gestionnaire de sessions SSH et Telnet. Le tout dans un seul fichier gratuit et open source, sans installation.',
+    altNote: 'PuTTY, MobaXterm, SecureCRT et Windows Terminal sont des marques de leurs propriétaires respectifs. LightTerm est un projet indépendant, sans lien avec eux.',
     demoAlt: 'LightTerm en action : le menu de m, une session avec des mots-clés colorés, un envoi de fichier et un changement de thème',
     shots: 'fr',
     readme: 'README.fr.md',
     title: 'LightTerm, le terminal léger pour Windows 11',
-    metaDesc: 'Un terminal gratuit et portable pour Windows 11 : sessions SSH et Telnet, petit shell Linux intégré, mots-clés en couleur, transfert de fichiers. Un seul fichier, aucune installation.',
+    metaDesc: 'Un terminal gratuit et portable pour Windows 11, alternative légère à PuTTY, MobaXterm et SecureCRT : sessions SSH et Telnet, petit shell Linux intégré, mots-clés en couleur, transfert de fichiers. Un seul fichier, aucune installation.',
     navLabel: 'Sections', navFeatures: 'Fonctions', navDownload: 'Télécharger', navPrivacy: 'Confidentialité et licence',
     langLabel: 'Langue',
     h1: 'Le terminal léger pour Windows 11',
@@ -275,11 +284,14 @@ export const STRINGS = {
   },
 
   es: {
+    altH: 'Una alternativa ligera a PuTTY, MobaXterm, SecureCRT y Windows Terminal',
+    altP: 'Quien usa PuTTY o SecureCRT para conectarse a servidores y equipos de red encuentra en LightTerm sesiones guardadas, contraseñas cifradas, transferencia de archivos y soporte para equipos antiguos. Quien usa Windows Terminal conserva las pestañas y los temas, y además gana un gestor de sesiones SSH y Telnet. Todo en un solo archivo gratuito y de código abierto, sin instalación.',
+    altNote: 'PuTTY, MobaXterm, SecureCRT y Windows Terminal son marcas de sus respectivos propietarios. LightTerm es un proyecto independiente y no está vinculado a ellos.',
     demoAlt: 'LightTerm en acción: el menú de m, una sesión con palabras clave en color, una subida de archivo y un cambio de tema',
     shots: 'es',
     readme: 'README.es.md',
     title: 'LightTerm, el terminal ligero para Windows 11',
-    metaDesc: 'Un terminal gratuito y portátil para Windows 11: sesiones SSH y Telnet, un pequeño shell Linux integrado, palabras clave en color y transferencia de archivos. Un solo archivo, sin instalación.',
+    metaDesc: 'Un terminal gratuito y portátil para Windows 11, alternativa ligera a PuTTY, MobaXterm y SecureCRT: sesiones SSH y Telnet, un pequeño shell Linux integrado, palabras clave en color y transferencia de archivos. Un solo archivo, sin instalación.',
     navLabel: 'Secciones', navFeatures: 'Funciones', navDownload: 'Descargar', navPrivacy: 'Privacidad y licencia',
     langLabel: 'Idioma',
     h1: 'El terminal ligero para Windows 11',
@@ -366,11 +378,14 @@ export const STRINGS = {
   },
 
   de: {
+    altH: 'Eine schlanke Alternative zu PuTTY, MobaXterm, SecureCRT und Windows Terminal',
+    altP: 'Wer mit PuTTY oder SecureCRT Server und Netzwerkgeräte erreicht, findet in LightTerm gespeicherte Sitzungen, verschlüsselte Passwörter, Dateiübertragung und Unterstützung für alte Geräte. Wer Windows Terminal nutzt, behält Tabs und Themes und bekommt dazu eine Verwaltung für SSH- und Telnet-Sitzungen. Alles in einer einzigen kostenlosen Open-Source-Datei, ohne Installation.',
+    altNote: 'PuTTY, MobaXterm, SecureCRT und Windows Terminal sind Marken ihrer jeweiligen Inhaber. LightTerm ist ein unabhängiges Projekt und steht in keiner Verbindung zu ihnen.',
     demoAlt: 'LightTerm in Aktion: das Menü von m, eine Sitzung mit farbigen Schlüsselwörtern, ein Datei-Upload und ein Themewechsel',
     shots: 'de',
     readme: 'README.de.md',
     title: 'LightTerm, das schlanke Terminal für Windows 11',
-    metaDesc: 'Ein kostenloses, portables Terminal für Windows 11: SSH- und Telnet-Sitzungen, eine kleine Linux-Shell an Bord, farbige Schlüsselwörter und Dateiübertragung. Eine Datei, keine Installation.',
+    metaDesc: 'Ein kostenloses, portables Terminal für Windows 11 und eine schlanke Alternative zu PuTTY, MobaXterm und SecureCRT: SSH- und Telnet-Sitzungen, eine kleine Linux-Shell an Bord, farbige Schlüsselwörter und Dateiübertragung. Eine Datei, keine Installation.',
     navLabel: 'Bereiche', navFeatures: 'Funktionen', navDownload: 'Download', navPrivacy: 'Datenschutz und Lizenz',
     langLabel: 'Sprache',
     h1: 'Das schlanke Terminal für Windows 11',

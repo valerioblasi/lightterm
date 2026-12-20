@@ -199,6 +199,14 @@ admin@prod-db:~$ <span class="cur"></span></pre>
     </div>
   </section>
 
+  <section id="alternative">
+    <div class="wrap"><div class="prose">
+      <h2>${t.altH}</h2>
+      <p>${t.altP}</p>
+      <p class="note">${t.altNote}</p>
+    </div></div>
+  </section>
+
   <section id="download">
     <div class="wrap">
       <h2>${t.dlH}</h2>

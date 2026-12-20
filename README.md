@@ -13,6 +13,8 @@ shell built in, saved SSH and Telnet sessions and keywords coloured as the outpu
 - **Terminal engine:** [xterm.js](https://xtermjs.org), the same as VS Code's terminal
 - **Languages:** English, Italian, French, Spanish and German, interface and `m` command alike
 
+A lightweight, free alternative to PuTTY, MobaXterm, SecureCRT and Windows Terminal for anyone who works on servers and network devices.
+
 Website: <https://valerioblasi.github.io/lightterm/>
 
 ## Why it exists
@@ -229,3 +231,5 @@ cargo install cargo-about --features cli
 cargo about generate -m src-tauri/Cargo.toml src-tauri/about.hbs -o rust-licenses.txt
 node scripts/third-party.mjs --rust rust-licenses.txt --out THIRD-PARTY-NOTICES.txt
 ```
+
+PuTTY, MobaXterm, SecureCRT and Windows Terminal are trademarks of their respective owners; LightTerm is an independent project and is not affiliated with them.
